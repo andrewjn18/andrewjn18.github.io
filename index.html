@@ -56,7 +56,7 @@
         <div class="row align-items-center">
 
           <div class="col-6 col-xl-2">
-            <h1 class="mb-0 site-logo"><a href="#" class="h2 mb-0">Your Name</a></h1>
+            <h1 class="mb-0 site-logo"><a href="#" class="h2 mb-0">Andrew N.</a></h1>
           </div>
 
           <div class="col-12 col-md-10 d-none d-xl-block">
@@ -86,19 +86,34 @@
         <div class="row">
           <div class="col-lg-6 mb-5" data-aos="fade-up" data-aos-delay="">
 
-            <img src="" alt="Image of you of something fun" class="img-fluid">
+            <img src="images/IMG_3607_Original.jpg" alt="Profile Picture" class="img-fluid">
 
           </div>
           <div class="col-lg-5 ml-auto" data-aos="fade-up" data-aos-delay="100">
             <div class="mb-4">
+              <h4>Who I Am</h4>
               <p>
-               Who you are
+               My name is Andrew N., and I was born and raised in Nevada.
+               I am going to school in California, and I work at an e-Discovery company as an eDiscovery Specialist.
               </p>
+              <h4>Professional Information</h4>
               <p>
-                Professional info
+                I am currently a full-time student in California, and I am majoring in Computer Science. I am expected to graduate in 2027.
+                Upon graduation, I will commission as an officer in the United States Navy, courtesy of the Navy ROTC program at my university.
+
+                I work part-time at an e-Discovery company as an eDiscovery Specialist. I have experience with Relativity, and Reveal.
+                I have experience with processing data and running searches for clients.
+                I also have experience with data collection.
+
+                Recently, I have been working in web development, working in C# and SQL, to create a website for my workplace.
                </p>
+               <h4>Hobbies</h4>
                <p>
-                Hobbies
+                I serve as an Executive Board Member for the Filipino Student Organization at my university, and I am one of the current Commissioners of Cultural Affairs.
+                I am also a member of my university's Navy ROTC program, and I am currently a Midshipman 2nd Class (junior) in the program.
+
+                In my free time, I enjoy the outdoors, and I enjoy backpacking, camping, and hiking.
+                I am also an Eagle Scout.
                </p>
 
 
@@ -123,25 +138,77 @@
         <div class="row">
           <div class="col-lg-6 mb-5" data-aos="fade-up" data-aos-delay="">
           
-            <img src="" alt="Image of your project" class="img-fluid">
+            <img src="images/Birthday_Paradox.svg" alt="Source: Wikipedia" class="img-fluid">
           
           </div>
           <div class="col-lg-5 ml-auto" data-aos="fade-up" data-aos-delay="100">
             <div class="mb-4">
-              <h3>Project Title</h3>
+              <h3>COMP Project 1 - The Birthday Paradox</h3>
+              <h4>Motivation of the Project</h4>
               <p>
-               Motivation of the project
-              </p>
-              <p>
-              Functional requirements/what the project does
-              </p>
-              <p>
-              Project design
-              </p>
-              <p>
-              Implementation
+                The birthday paradox says that the probability that two people in a room will have the same birthday is more than half, provided n, the number of people in the room, is more than 23.
+                In the image, you can see the breakdown of the probability.
               </p>
 
+              <h4>Functional Requirements &amp; What the Project Does</h4>
+              <p>
+                This program simulates the birthday paradox by running experiments for groups ranging from 5 to 100 people in increments of 5.
+                For each group size, it performs 20 trials and calculates the percentage of trials in which at least two people share a birthday.
+              </p>
+              <p>The program:</p>
+              <ul>
+                <li>Generates valid random birthdays (month and day only)</li>
+                <li>Detects duplicate birthdays within each trial</li>
+                <li>Computes the percentage of shared birthdays</li>
+                <li>Outputs results in a clean table format</li>
+              </ul>
+              <p>
+                Each run produces slightly different results due to randomness, but consistently demonstrates how quickly the probability exceeds 50%.
+              </p>
+
+              <h4>Project Design</h4>
+              <p>The project uses object-oriented design to separate responsibilities:</p>
+              <ul>
+                <li>Simulation.java - Controls execution and prints results</li>
+                <li>Experiment.java - Runs multiple trials and calculates percentages</li>
+                <li>Trial.java - Simulates one group of people</li>
+                <li>Birthday.java - Represents a single birthday</li>
+              </ul>
+              <p>
+                A single Random object is instantiated in the main simulation to ensure proper randomness control.
+              </p>
+              <p>The design emphasized:</p>
+              <ul>
+                <li>Short, single-purpose methods</li>
+                <li>Clear class structure</li>
+                <li>Proper object comparison (not using == for birthday equality)</li>
+                <li>Clean, readable code</li>
+              </ul>
+
+              <h4>Implementation</h4>
+              <p>I implemented the core simulation logic, including:</p>
+              <ul>
+                <li>Birthday generation and validation</li>
+                <li>Duplicate detection within trials</li>
+                <li>Percentage calculations across experiments</li>
+                <li>Clean output formatting</li>
+              </ul>
+              <p>
+                I followed an incremental development process, building and testing each class individually.
+                I also used GitHub for version control and maintained clear commit history throughout development.
+              </p>
+
+              <h4>What I Learned</h4>
+              <p>This project strengthened my skills in:</p>
+              <ul>
+                <li>Object-oriented design</li>
+                <li>Writing clean, maintainable Java code</li>
+                <li>Debugging object comparison logic</li>
+                <li>Using simulation to model probabilistic systems</li>
+              </ul>
+              <p>
+                It reinforced how structured design and experimentation can make abstract mathematical concepts more intuitive and practical.
+              </p>
 
             </div>
 
