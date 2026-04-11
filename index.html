@@ -162,77 +162,131 @@
           </div>
           <div class="col-lg-5 ml-auto" data-aos="fade-up" data-aos-delay="100">
             <div class="mb-4">
-              <h3>COMP Project 1 - The Birthday Paradox</h3>
-              <h4>Motivation of the Project</h4>
+              <h3>COMP Projects 1 &amp; 2 - Birthday Paradox Series</h3>
+              <h4>Project Overview</h4>
               <p>
-                The birthday paradox says that the probability that two people in a room will have the same birthday is more than half, provided n, the number of people in the room, is more than 23.
-                In the image, you can see the breakdown of the probability.
+                I combined these assignments into one portfolio entry because Project 2 directly extended the codebase from Project 1.
+                The first phase focused on building a Java simulation of the birthday paradox, while the second phase focused on testing, refactoring, and improving the reliability of that same program.
               </p>
 
-              <h4>Functional Requirements &amp; What the Project Does</h4>
+              <h4>Phase 1: Birthday Paradox Simulation</h4>
               <p>
-                This program simulates the birthday paradox by running experiments for groups ranging from 5 to 100 people in increments of 5.
-                For each group size, it performs 20 trials and calculates the percentage of trials in which at least two people share a birthday.
+                In Project 1, I built a Java program that simulated the birthday paradox for groups ranging from 5 to 100 people in increments of 5.
+                Each experiment ran 20 trials and calculated the percentage of trials in which at least two people shared a birthday.
               </p>
-              <p>The program:</p>
+              <p>The original implementation included:</p>
               <ul>
-                <li>Generates valid random birthdays (month and day only)</li>
-                <li>Detects duplicate birthdays within each trial</li>
-                <li>Computes the percentage of shared birthdays</li>
-                <li>Outputs results in a clean table format</li>
+                <li>Generating valid random birthdays using one shared random number generator</li>
+                <li>Detecting duplicate birthdays within each trial</li>
+                <li>Calculating percentages across repeated experiments</li>
+                <li>Printing the results in a clean table format</li>
               </ul>
-              <p>
-                Each run produces slightly different results due to randomness, but consistently demonstrates how quickly the probability exceeds 50%.
-              </p>
-
-              <h4>Project Design</h4>
-              <p>The project uses object-oriented design to separate responsibilities:</p>
+              <p>The object-oriented design separated responsibilities across:</p>
               <ul>
-                <li>Simulation.java - Controls execution and prints results</li>
-                <li>Experiment.java - Runs multiple trials and calculates percentages</li>
-                <li>Trial.java - Simulates one group of people</li>
-                <li>Birthday.java - Represents a single birthday</li>
-              </ul>
-              <p>
-                A single Random object is instantiated in the main simulation to ensure proper randomness control.
-              </p>
-              <p>The design emphasized:</p>
-              <ul>
-                <li>Short, single-purpose methods</li>
-                <li>Clear class structure</li>
-                <li>Proper object comparison (not using == for birthday equality)</li>
-                <li>Clean, readable code</li>
+                <li>Simulation.java - controls execution and prints results</li>
+                <li>Experiment.java - runs multiple trials and computes percentages</li>
+                <li>Trial.java - simulates one group of people</li>
+                <li>Birthday.java - represents a single valid birthday</li>
               </ul>
 
-              <h4>Implementation</h4>
-              <p>I implemented the core simulation logic, including:</p>
+              <h4>Phase 2: Testing, Refactoring, and Code Quality</h4>
+              <p>
+                Project 2 continued from the same repository and shifted the focus from implementation to verification.
+                I extended the original simulation by adding unit tests, improving edge-case handling, and refactoring methods so the code was easier to validate and maintain.
+              </p>
+              <p>This second phase emphasized:</p>
               <ul>
-                <li>Birthday generation and validation</li>
-                <li>Duplicate detection within trials</li>
-                <li>Percentage calculations across experiments</li>
-                <li>Clean output formatting</li>
+                <li>Writing unit tests for the non-trivial classes and methods</li>
+                <li>Checking edge cases and updating code that was not robust enough</li>
+                <li>Using mocking where it helped isolate behavior during testing</li>
+                <li>Adding Jacoco coverage reporting through Gradle</li>
+                <li>Using branches, pull requests, and review workflows in GitHub</li>
               </ul>
               <p>
-                I followed an incremental development process, building and testing each class individually.
-                I also used GitHub for version control and maintained clear commit history throughout development.
+                Because the simulation logic remained in the core classes instead of the main method, the codebase was easier to test and refine in the second project.
               </p>
 
               <h4>What I Learned</h4>
-              <p>This project strengthened my skills in:</p>
+              <p>This project series strengthened my skills in:</p>
               <ul>
-                <li>Object-oriented design</li>
-                <li>Writing clean, maintainable Java code</li>
-                <li>Debugging object comparison logic</li>
-                <li>Using simulation to model probabilistic systems</li>
+                <li>Object-oriented Java design</li>
+                <li>Simulation of probabilistic systems</li>
+                <li>Refactoring code for testability and maintainability</li>
+                <li>Unit testing, mocking, and code coverage</li>
+                <li>Collaborative Git workflows using branches and pull requests</li>
               </ul>
               <p>
-                It reinforced how structured design and experimentation can make abstract mathematical concepts more intuitive and practical.
+                Presenting both assignments together better reflects how the work evolved from building a working simulation to improving its quality, correctness, and maintainability.
               </p>
 
             </div>
 
             
 
+          </div>
+        </div>
+
+        <div class="row mt-5 pt-5 border-top">
+          <div class="col-lg-6 mb-5" data-aos="fade-up" data-aos-delay="">
+            <img src="images/elevator_simulator.png" alt="UML diagram for the elevator simulator showing the scheduler, elevator hierarchy, and call classes" class="img-fluid">
+          </div>
+          <div class="col-lg-5 ml-auto" data-aos="fade-up" data-aos-delay="100">
+            <div class="mb-4">
+              <h3>COMP Project 3 - Elevator Scheduler and Simulator</h3>
+
+              <h4>Project Overview</h4>
+              <p>
+                This project models the decision-making behind a smart elevator system. Instead of focusing on a graphical interface, the code focuses on the backend logic that decides which elevator should respond to a request, how each elevator moves through the building, and how specialized elevator types follow different service rules.
+              </p>
+              <p>
+                In practical terms, the project lets a building process elevator calls more realistically by tracking each elevator's current floor, direction, occupancy, and assigned requests. That made it a good project for combining object-oriented design with rule-based decision making.
+              </p>
+
+              <h4>Functional Requirements</h4>
+              <p>The current implementation is designed to:</p>
+              <ul>
+                <li>Represent a rider request as a call with a starting floor and destination floor</li>
+                <li>Decide whether an elevator can take a request based on its current floor, direction, occupancy, and service range</li>
+                <li>Support multiple elevator types with different responsibilities, including standard, express, freight, and penthouse elevators</li>
+                <li>Assign new calls through interchangeable scheduling strategies, including a simple first-match scheduler and a more advanced closest-elevator scheduler</li>
+                <li>Move elevators one floor at a time, handle pickup and dropoff behavior, and return idle elevators to the ground floor when appropriate</li>
+              </ul>
+              <p>
+                For a general user, that means the system is trying to mimic the kind of hidden logic that makes a real elevator bank feel efficient instead of random.
+              </p>
+
+              <h4>Design</h4>
+              <p>
+                I designed the project around small, focused classes instead of one large controller. <code>Call</code> represents a request, <code>Scheduler</code> decides how requests are assigned, and each elevator class is responsible for deciding whether it can service a request and how it should move after receiving one.
+              </p>
+              <p>
+                The design also gave me a direct way to apply the four pillars of object-oriented programming. Encapsulation keeps elevator state and rules inside each class. Abstraction appears through the <code>Elevator</code> and <code>Scheduler</code> interfaces. Inheritance is used through <code>AbstractElevator</code>, which stores shared movement behavior. Polymorphism lets the scheduler work with a list of <code>Elevator</code> objects without caring whether a specific car is standard, express, freight, or penthouse.
+              </p>
+              <p>
+                It also lines up well with SOLID principles. The classes mostly follow single responsibility, the shared interfaces make it easier to extend the system with new elevator types or scheduling strategies, and the dispatch logic depends on abstractions rather than hard-coding one concrete elevator implementation. Some of the assumptions in the current model include floor 1 as the ground floor, a dedicated penthouse route between the ground and top floors, an express elevator focused on the upper half of the building, and a freight elevator that only accepts new work when it is empty.
+              </p>
+
+              <h4>Implementation</h4>
+              <p>
+                My primary contribution was the core backend implementation. In this repository, I created the main elevator abstractions, implemented the standard and specialized elevator behaviors, and refactored the shared movement logic into <code>AbstractElevator</code> so that duplicated code was pulled into one place. I also implemented both scheduler strategies, added Mockito-backed scheduler tests, and used GitHub branches and pull requests to integrate work with my teammate.
+              </p>
+              <p>
+                One part of the process I especially value here was the iterative test-and-refactor cycle. In several areas, I worked from failing or incomplete tests, implemented the smallest behavior needed to satisfy them, and then cleaned up the design by removing magic numbers, consolidating repeated logic, and tightening the class boundaries.
+              </p>
+
+              <h4>What I Learned</h4>
+              <p>This project helped me improve at:</p>
+              <ul>
+                <li>Turning real-world rules into clear class responsibilities</li>
+                <li>Using interfaces and abstract classes to keep a Java design flexible</li>
+                <li>Refactoring duplicated behavior into shared abstractions without losing readability</li>
+                <li>Testing dispatch logic with unit tests and Mockito</li>
+                <li>Collaborating through branches, pull requests, and incremental code review</li>
+              </ul>
+              <p>
+                The biggest lesson for me was that simulation projects are not just about getting the right output. They are also about designing code that can grow as the rules become more realistic, and this project gave me a much better sense of how to build that kind of structure.
+              </p>
+            </div>
           </div>
         </div>
       </div>
