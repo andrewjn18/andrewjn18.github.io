@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
 
-    <title>Your personal website</title>
+    <title>Andrew N. Portfolio</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
@@ -289,6 +289,72 @@
             </div>
           </div>
         </div>
+
+        <div class="row mt-5 pt-5 border-top">
+          <div class="col-lg-6 mb-5" data-aos="fade-up" data-aos-delay="">
+            <a href="images/project_04_horse_racing_uml.png" data-fancybox="project-04" data-caption="UML diagram for the horse racing game">
+              <img src="images/project_04_horse_racing_uml.png" alt="UML diagram for the horse racing game showing horses, races, events, upgrades, factories, and display classes" class="img-fluid">
+            </a>
+          </div>
+          <div class="col-lg-5 ml-auto" data-aos="fade-up" data-aos-delay="100">
+            <div class="mb-4">
+              <h3>COMP Project 4 - Horse Racing Game</h3>
+
+              <h4>Project Overview</h4>
+              <p>
+                For the final project, my group built a Java command-line horse racing game. The player creates and names a horse, improves its stats over time, and competes in a sequence of races with different track lengths, difficulty levels, opponents, and random race events.
+              </p>
+              <p>
+                We chose this topic because it gave us a clear game loop while still leaving room for object-oriented design. A race has changing state, each horse has stats that affect movement, and player choices can change the outcome. That made the project a useful way to practice building a larger system instead of writing one long procedural program.
+              </p>
+
+              <h4>Functional Requirements</h4>
+              <p>The game is designed to:</p>
+              <ul>
+                <li>Let the player create a horse with speed, stamina, and power stats</li>
+                <li>Generate opponent horses using a factory-based design</li>
+                <li>Run turn-based races across different track lengths and difficulty levels</li>
+                <li>Move each horse based on its stats while tracking distance, stamina, and placement</li>
+                <li>Trigger good, bad, and neutral race events that give the player meaningful choices</li>
+                <li>Award trophies and upgrade points based on race placement</li>
+                <li>Allow the player to spend upgrade points on horse stats with input validation</li>
+                <li>Display race progress, event choices, upgrades, and final results through the command line</li>
+              </ul>
+
+              <h4>Design</h4>
+              <p>
+                We organized the project into several systems instead of placing all of the game logic in one class. <code>Horse</code> represents the player and opponent racers, while <code>Stats</code> handles the speed, stamina, and power values that influence movement. <code>Race</code> controls the progress of a single race, and <code>RaceManager</code> keeps track of the larger race sequence.
+              </p>
+              <p>
+                The design uses abstraction through interfaces such as <code>RaceParticipant</code>, <code>HorseFactory</code>, and <code>UpgradeSystem</code>. It uses inheritance through event classes such as <code>GoodEvent</code>, <code>BadEvent</code>, and <code>NeutralEvent</code>, which share the same general event structure while applying different effects. Polymorphism lets the race and event systems work with shared types without depending on one specific implementation.
+              </p>
+              <p>
+                We also used factory-based object creation for horses and events. This kept object creation separate from the race loop, which made it easier to generate opponents, random events, and future variations. At a higher level, the game follows an MVC-like structure: the race manager and upgrade system hold the model state, the display class handles command-line output, and the main game class coordinates player input and game flow.
+              </p>
+
+              <h4>Implementation</h4>
+              <p>
+                My implementation work focused on the horse movement and stat mechanics. I worked on how a horse's speed, stamina, and power determine race movement, improved the encapsulation of the <code>Stats</code> class, and added upgrade mechanics through the <code>HorseUpgradeSystem</code>. I also added tests around those mechanics so the behavior could be checked as the design changed.
+              </p>
+              <p>
+                As a team, we used branches, pull requests, code review, and GitHub Actions. Some of the hardest parts were keeping the project scope realistic, fixing issues found by continuous integration, and coordinating pull requests when one feature depended on another. The final version stayed text-based rather than graphical, but the underlying structure makes the game easier to test, maintain, and expand.
+              </p>
+              <p>
+                <a href="https://github.com/usd-comp-305/project-04-andrew-christian-richard" target="_blank" rel="noopener">View the GitHub repository</a>
+              </p>
+
+              <h4>What I Learned</h4>
+              <p>This project helped me improve at:</p>
+              <ul>
+                <li>Designing a larger Java program around separate responsibilities</li>
+                <li>Using interfaces, inheritance, and factories to support flexible object creation</li>
+                <li>Writing tests for movement, stat, and upgrade behavior</li>
+                <li>Responding to pull request feedback and refining code after review</li>
+                <li>Balancing an ambitious game idea with a realistic implementation schedule</li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
       
 
@@ -359,7 +425,6 @@
   <script src="js/jquery.fancybox.min.js"></script>
   <script src="js/jquery.sticky.js"></script>
   <script src="js/isotope.pkgd.min.js"></script>
-  <script src="js/collapsable.js"></script>
 
 
   <script src="js/main.js"></script>
